@@ -1,3 +1,8 @@
+commit #12 Display chess board pieces in Chess Client
+
+<img width="1785" height="873" alt="image" src="https://github.com/user-attachments/assets/bba5b507-19ba-42ea-8299-3a6423dde019" />
+
+
 commit #11 Display chess board in Chess Client
 
 <img width="1544" height="743" alt="image" src="https://github.com/user-attachments/assets/644fcedc-7f73-4e68-b7c6-c16eb0bb2f1e" />
