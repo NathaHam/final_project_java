@@ -45,10 +45,9 @@ public class ChessClient extends Application {
     @Override // Override the start method in the Application class
     public void start(Stage primaryStage) {
 
-        GridPane pane = new GridPane();
         BorderPane borderPane = new BorderPane();
+        borderPane.setCenter(new BoardView());
         borderPane.setTop(lblTitle);
-        borderPane.setCenter(pane);
         borderPane.setBottom(lblStatus);
 
         Scene scene = new Scene(borderPane, 320, 350);
