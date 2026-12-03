@@ -7,6 +7,8 @@ import java.util.Date;
 import java.io.*;
 import java.net.*;
 import java.util.Date;
+
+import com.github.bhlangonijr.chesslib.Board;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
@@ -46,11 +48,13 @@ public class ChessClient extends Application {
     public void start(Stage primaryStage) {
 
         BorderPane borderPane = new BorderPane();
-        borderPane.setCenter(new BoardView());
+        BoardView boardView = new BoardView();
+        boardView.showFen(new Board().getFen());
+        borderPane.setCenter(boardView);
         borderPane.setTop(lblTitle);
         borderPane.setBottom(lblStatus);
 
-        Scene scene = new Scene(borderPane, 320, 350);
+        Scene scene = new Scene(borderPane, 500, 500);
         primaryStage.setTitle("ChessClient"); // Set the stage title
         primaryStage.setScene(scene); // Place the scene in the stage
         primaryStage.show(); // Display the stage

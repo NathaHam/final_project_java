@@ -1,5 +1,8 @@
 package com.example.final_project;
 
+import com.github.bhlangonijr.chesslib.Board;
+import com.github.bhlangonijr.chesslib.Piece;
+import com.github.bhlangonijr.chesslib.Square;
 import javafx.scene.layout.GridPane;
 
 public class BoardView extends GridPane 
@@ -37,6 +40,22 @@ public class BoardView extends GridPane
     public void showFen(String fen) 
     {
         clearAll();
-        // next -> read FEN when chesslib added, and set pieces on squares accordingly
+        Board board = new Board();
+        board.loadFromFen(fen);
+
+        String squareName = "";
+        for (int row = 0; row < 8; row++)
+        {
+            for (int col = 0; col < 8; col++)
+            {
+                squareName = "" + (char) ('A' + col) + (8 - row);
+                Square square = Square.valueOf(squareName);
+                Piece piece = board.getPiece(square);
+                if(piece != Piece.NONE){
+                    squares[row][col].setPiece(piece.getFanSymbol());
+                }
+
+            }
+        }
     }
 }

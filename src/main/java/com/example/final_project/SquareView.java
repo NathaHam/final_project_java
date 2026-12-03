@@ -1,6 +1,7 @@
 package com.example.final_project;
 
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 public class SquareView extends StackPane 
@@ -40,6 +41,7 @@ public class SquareView extends StackPane
     public void setPiece(String glyph)
     { 
         pieceLabel.setText(glyph);
+        pieceLabel.setFont(Font.font(30));
     }
 
     public void clearPiece() 
