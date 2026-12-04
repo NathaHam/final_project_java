@@ -1,3 +1,8 @@
+commit #14 Display board labels/move labels on chess board
+
+<img width="1919" height="1042" alt="image" src="https://github.com/user-attachments/assets/0cc06d24-766b-4258-8115-5ae5404d7011" />
+
+
 commit #13 Display square selected (highlighted in yellow) in Chess Client and send move
 
 <img width="1715" height="672" alt="image" src="https://github.com/user-attachments/assets/4ed35a03-1f91-4ae2-bd67-c91840d9a48f" />
