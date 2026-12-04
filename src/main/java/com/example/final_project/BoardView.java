@@ -3,11 +3,14 @@ package com.example.final_project;
 import com.github.bhlangonijr.chesslib.Board;
 import com.github.bhlangonijr.chesslib.Piece;
 import com.github.bhlangonijr.chesslib.Square;
+import java.util.function.Consumer;
 import javafx.scene.layout.GridPane;
 
 public class BoardView extends GridPane 
 {
     private final SquareView[][] squares = new SquareView[8][8];
+    private SquareView selected = null;
+    private Consumer<String> onMove;
 
     public BoardView() 
     {
@@ -17,8 +20,15 @@ public class BoardView extends GridPane
             {
                 squares[row][col] = new SquareView(row, col);
                 add(squares[row][col], col, row);
+                SquareView square = squares[row][col];
+                square.setOnMouseClicked(e -> squareClicked(square));
             }
         }
+
+    }
+
+    public void setOnMove(Consumer<String> onMove){
+        this.onMove = onMove;
     }
 
     public SquareView getSquare(int row, int col) 
@@ -34,6 +44,23 @@ public class BoardView extends GridPane
             {
                 square.clearPiece();
             }
+        }
+    }
+
+    private void squareClicked(SquareView square){
+        if(selected == null){
+            selected = square;
+            selected.setHighLighted(true);
+        }
+        else{
+            String firstSquare = selected.squareName();
+            String secondSquare = square.squareName();
+            String move = firstSquare + secondSquare;
+            if(onMove != null){
+                onMove.accept(move);
+            }
+            selected.setHighLighted(false);
+            selected = null;
         }
     }
 

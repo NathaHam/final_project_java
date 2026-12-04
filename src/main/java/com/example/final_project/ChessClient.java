@@ -44,12 +44,25 @@ public class ChessClient extends Application {
     // Host name or ip
     private String host = "localhost";
 
+    private BoardView boardView;
+    private volatile boolean isMyTurn = false;
+    private volatile boolean waiting = true;
+    private String moveSelected;
+
     @Override // Override the start method in the Application class
     public void start(Stage primaryStage) {
 
         BorderPane borderPane = new BorderPane();
-        BoardView boardView = new BoardView();
+        boardView = new BoardView();
         boardView.showFen(new Board().getFen());
+        boardView.setOnMove(move -> {
+            if (myTurn) {
+                moveSelected = move;
+                myTurn = false;
+                lblStatus.setText("Waiting for the other player to move");
+                waiting = false;
+            }
+        });
         borderPane.setCenter(boardView);
         borderPane.setTop(lblTitle);
         borderPane.setBottom(lblStatus);

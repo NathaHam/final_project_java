@@ -9,6 +9,7 @@ public class SquareView extends StackPane
     public static final int SIZE = 70;
     private static final String LIGHT = "#f0d9b5";
     private static final String DARK = "#b58863";
+    private static final String HIGHLIGHTED = "#fdfd96";
 
     private final int row;   
     private final int col; 
@@ -28,6 +29,10 @@ public class SquareView extends StackPane
         return (row + col) % 2 == 0;
     }
 
+    public String squareName() {
+        return "" + (char) ('a' + col) + (8 - row);
+    }
+
     public int getRow() 
     { 
         return row; 
@@ -36,6 +41,20 @@ public class SquareView extends StackPane
     public int getCol()
     { 
         return col;
+    }
+
+    public void setHighLighted(boolean isTrue){
+        if(isTrue){
+            setStyle("-fx-background-color: " + HIGHLIGHTED + ";");
+        }
+        else{
+            if(isLight()){
+                setStyle("-fx-background-color: " + LIGHT + ";");
+            }
+            else{
+                setStyle("-fx-background-color: " + DARK + ";");
+            }
+        }
     }
 
     public void setPiece(String glyph)
