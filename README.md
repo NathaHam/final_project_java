@@ -1,3 +1,8 @@
+commit #13 Display square selected (highlighted in yellow) in Chess Client and send move
+
+<img width="1715" height="672" alt="image" src="https://github.com/user-attachments/assets/4ed35a03-1f91-4ae2-bd67-c91840d9a48f" />
+
+
 commit #12 Display chess board pieces in Chess Client
 
 <img width="1785" height="873" alt="image" src="https://github.com/user-attachments/assets/bba5b507-19ba-42ea-8299-3a6423dde019" />
