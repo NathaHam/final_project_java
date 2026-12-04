@@ -1,6 +1,9 @@
 package com.example.final_project;
 
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
@@ -22,6 +25,20 @@ public class SquareView extends StackPane
         setPrefSize(SIZE, SIZE);
         setStyle("-fx-background-color: " + (isLight() ? LIGHT:DARK) + ";");
         getChildren().add(pieceLabel);
+
+        if (col == 0) addCoordinate(String.valueOf(8 - row), Pos.TOP_LEFT);
+        if (row == 7) addCoordinate(String.valueOf((char) ('a' + col)), Pos.BOTTOM_RIGHT);
+    }
+
+    private void addCoordinate(String text, Pos corner)
+    {
+        Text label = new Text(text);
+        label.setFont(Font.font(12));
+        label.setFill(Color.web(isLight() ? DARK : LIGHT));
+        label.setMouseTransparent(true);
+        StackPane.setAlignment(label, corner);
+        StackPane.setMargin(label, new Insets(3));
+        getChildren().add(label);
     }
 
     public boolean isLight()
