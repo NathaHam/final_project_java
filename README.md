@@ -1,3 +1,8 @@
+commit #16 Display updated moves of both players and allow to play a real game (without displaying the winner for now)
+
+<img width="1619" height="652" alt="image" src="https://github.com/user-attachments/assets/eccdd1bc-867f-413a-b349-82cdd1f47374" />
+
+
 commit #15 Display if a move is legal or not
 
 <img width="1620" height="640" alt="image" src="https://github.com/user-attachments/assets/7a66c045-3f34-4fe9-8960-662daef3e4b8" />
