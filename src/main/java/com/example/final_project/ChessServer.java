@@ -137,6 +137,8 @@ public class ChessServer extends Application {
                     }
                     toWhitePlayer.writeUTF("OK");
                     board.doMove(whiteMoveConverted);
+                    toWhitePlayer.writeUTF(board.getFen());
+                    toBlackPlayer.writeUTF(board.getFen());
 
 
                     String blackMove = fromBlackPlayer.readUTF();
@@ -149,6 +151,8 @@ public class ChessServer extends Application {
                     }
                     toBlackPlayer.writeUTF("OK");
                     board.doMove(blackMoveConverted);
+                    toWhitePlayer.writeUTF(board.getFen());
+                    toBlackPlayer.writeUTF(board.getFen());
                 }
 //                while (true) {
 //                    // Receive a move from player 1
