@@ -27,7 +27,7 @@ import javafx.stage.Stage;
 public class ChessClient extends Application {
 
     // Indicate whether the player has the turn
-    private boolean myTurn = false;
+    private volatile boolean myTurn = false;
 
     //Either Black or White
     private String playerColor;
@@ -45,7 +45,6 @@ public class ChessClient extends Application {
     private String host = "localhost";
 
     private BoardView boardView;
-    private volatile boolean isMyTurn = false;
     private volatile boolean waiting = true;
     private String moveSelected;
 
@@ -59,7 +58,7 @@ public class ChessClient extends Application {
             if (myTurn) {
                 moveSelected = move;
                 myTurn = false;
-                lblStatus.setText("Waiting for the other player to move");
+                lblStatus.setText("Checking if it's a legal move");
                 waiting = false;
             }
         });
@@ -124,25 +123,47 @@ public class ChessClient extends Application {
                     });
                 }
 
-//                // Continue to play
-//                while (continueToPlay) {
-//                    if (player == PLAYER1) {
-//                        waitForPlayerAction(); // Wait for player 1 to move
-//                        sendMove(); // Send the move to the server
-//                        receiveInfoFromServer(); // Receive info from the server
-//                    }
-//                    else if (player == PLAYER2) {
-//                        receiveInfoFromServer(); // Receive info from the server
-//                        waitForPlayerAction(); // Wait for player 2 to move
-//                        sendMove(); // Send player 2's move to the server
-//                    }
-//                }
+                while(true){
+                    waitForPlayerAction();
+                    sendMove(moveSelected);
+                    receiveInfoFromServer();
+                }
             }
             catch (Exception ex) {
                 ex.printStackTrace();
             }
         }).start();
     }
+
+    private void waitForPlayerAction() throws InterruptedException {
+        while (waiting) {
+            Thread.sleep(100);
+        }
+
+        waiting = true;
+    }
+
+    /** Send this player's move to the server */
+    private void sendMove(String message) throws IOException {
+        toServer.writeUTF(message); // Send the selected rown
+    }
+
+    /** Receive info from the server */
+    private void receiveInfoFromServer() throws IOException {
+        // Receive game status
+        String status = fromServer.readUTF();
+
+        if (status.equals("ILLEGAL")) {
+            // Player 1 won, stop playing
+            Platform.runLater(() -> lblStatus.setText("Illegal move"));
+            myTurn = true;
+        }
+        else {
+            Platform.runLater(() -> lblStatus.setText("Waiting for the other player to move"));
+            myTurn = false;
+        }
+    }
+
 
     public static void main(String[] args){
         launch(args);

@@ -6,6 +6,7 @@ import java.util.Date;
 
 import com.github.bhlangonijr.chesslib.Board;
 import com.github.bhlangonijr.chesslib.Side;
+import com.github.bhlangonijr.chesslib.move.Move;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
@@ -124,6 +125,31 @@ public class ChessServer extends Application {
 
                 // Continuously serve the players and determine and report
                 // the game status to the players
+                while(true){
+
+                    String whiteMove = fromWhitePlayer.readUTF();
+                    Move whiteMoveConverted = new Move(whiteMove, board.getSideToMove());
+
+                    while(!board.legalMoves().contains(whiteMoveConverted)){
+                        toWhitePlayer.writeUTF("ILLEGAL");
+                        whiteMove = fromWhitePlayer.readUTF();
+                        whiteMoveConverted = new Move(whiteMove, board.getSideToMove());
+                    }
+                    toWhitePlayer.writeUTF("OK");
+                    board.doMove(whiteMoveConverted);
+
+
+                    String blackMove = fromBlackPlayer.readUTF();
+                    Move blackMoveConverted = new Move(blackMove, board.getSideToMove());
+
+                    while(!board.legalMoves().contains(blackMoveConverted)){
+                        toBlackPlayer.writeUTF("ILLEGAL");
+                        blackMove = fromBlackPlayer.readUTF();
+                        blackMoveConverted = new Move(blackMove, board.getSideToMove());
+                    }
+                    toBlackPlayer.writeUTF("OK");
+                    board.doMove(blackMoveConverted);
+                }
 //                while (true) {
 //                    // Receive a move from player 1
 //                    int row = fromPlayer1.readInt();
