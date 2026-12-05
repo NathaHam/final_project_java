@@ -1,3 +1,8 @@
+commit #15 Display if a move is legal or not
+
+<img width="1620" height="640" alt="image" src="https://github.com/user-attachments/assets/7a66c045-3f34-4fe9-8960-662daef3e4b8" />
+
+
 commit #14 Display board labels/move labels on chess board
 
 <img width="1919" height="1042" alt="image" src="https://github.com/user-attachments/assets/0cc06d24-766b-4258-8115-5ae5404d7011" />
