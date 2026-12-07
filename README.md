@@ -1,3 +1,8 @@
+commit #17 Display the winner or if the match is draw
+
+<img width="1752" height="682" alt="image" src="https://github.com/user-attachments/assets/7bf65f1c-6df5-40b0-b3bf-5015779cdb08" />
+
+
 commit #16 Display updated moves of both players and allow to play a real game (without displaying the winner for now)
 
 <img width="1619" height="652" alt="image" src="https://github.com/user-attachments/assets/eccdd1bc-867f-413a-b349-82cdd1f47374" />
