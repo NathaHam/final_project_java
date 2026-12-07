@@ -97,7 +97,7 @@ public class ChessServer extends Application {
         private Board board = new Board();
 
         // Continue to play
-        private boolean continueToPlay = true;
+        private String gameResult = "";
 
         /** Construct a thread */
         public HandleASession(Socket whitePlayer, Socket blackPlayer) {
@@ -139,7 +139,18 @@ public class ChessServer extends Application {
                     board.doMove(whiteMoveConverted);
                     toWhitePlayer.writeUTF(board.getFen());
                     toBlackPlayer.writeUTF(board.getFen());
-
+                    gameResult = isWon();
+                    if(gameResult == null) {
+                        toWhitePlayer.writeUTF("CONTINUE");
+                        toBlackPlayer.writeUTF("CONTINUE");
+                    }
+                    else{
+                        toWhitePlayer.writeUTF("STOP");
+                        toBlackPlayer.writeUTF("STOP");
+                        toWhitePlayer.writeUTF(gameResult);
+                        toBlackPlayer.writeUTF(gameResult);
+                        break;
+                    }
 
                     String blackMove = fromBlackPlayer.readUTF();
                     Move blackMoveConverted = new Move(blackMove, board.getSideToMove());
@@ -153,54 +164,20 @@ public class ChessServer extends Application {
                     board.doMove(blackMoveConverted);
                     toWhitePlayer.writeUTF(board.getFen());
                     toBlackPlayer.writeUTF(board.getFen());
+                    gameResult = isWon();
+                    if(gameResult == null) {
+                        toWhitePlayer.writeUTF("CONTINUE");
+                        toBlackPlayer.writeUTF("CONTINUE");
+                    }
+                    else{
+                        toWhitePlayer.writeUTF("STOP");
+                        toBlackPlayer.writeUTF("STOP");
+                        toWhitePlayer.writeUTF(gameResult);
+                        toBlackPlayer.writeUTF(gameResult);
+                        break;
+                    }
+
                 }
-//                while (true) {
-//                    // Receive a move from player 1
-//                    int row = fromPlayer1.readInt();
-//                    int column = fromPlayer1.readInt();
-//                    cell[row][column] = 'X';
-//
-//                    // Check if Player 1 wins
-//                    if (isWon('X')) {
-//                        toPlayer1.writeInt(PLAYER1_WON);
-//                        toPlayer2.writeInt(PLAYER1_WON);
-//                        sendMove(toPlayer2, row, column);
-//                        break; // Break the loop
-//                    }
-//                    else if (isFull()) { // Check if all cells are filled
-//                        toPlayer1.writeInt(DRAW);
-//                        toPlayer2.writeInt(DRAW);
-//                        sendMove(toPlayer2, row, column);
-//                        break;
-//                    }
-//                    else {
-//                        // Notify player 2 to take the turn
-//                        toPlayer2.writeInt(CONTINUE);
-//
-//                        // Send player 1's selected row and column to player 2
-//                        sendMove(toPlayer2, row, column);
-//                    }
-//
-//                    // Receive a move from Player 2
-//                    row = fromPlayer2.readInt();
-//                    column = fromPlayer2.readInt();
-//                    cell[row][column] = 'O';
-//
-//                    // Check if Player 2 wins
-//                    if (isWon('O')) {
-//                        toPlayer1.writeInt(PLAYER2_WON);
-//                        toPlayer2.writeInt(PLAYER2_WON);
-//                        sendMove(toPlayer1, row, column);
-//                        break;
-//                    }
-//                    else {
-//                        // Notify player 1 to take the turn
-//                        toPlayer1.writeInt(CONTINUE);
-//
-//                        // Send player 2's selected row and column to player 1
-//                        sendMove(toPlayer1, row, column);
-//                    }
-//                }
             }
             catch(IOException ex) {
                 ex.printStackTrace();

@@ -122,14 +122,23 @@ public class ChessClient extends Application {
                         lblStatus.setText("Waiting for player 1 to move");
                     });
                     receiveOpponentMove();
+                    gameContinue();
                 }
 
                 while(true){
                     waitForPlayerAction();
                     sendMove(moveSelected);
                     if(willReceiveInfoFromServer()){
-                        receiveNewFen();
-                        receiveOpponentMove();
+
+                        if(!receiveBoardUpdate()){
+                            break;
+                        }
+                        if(!receiveBoardUpdate()){
+                            break;
+                        }
+
+                        myTurn = true;
+                        Platform.runLater(() -> lblStatus.setText("Your turn"));
                     }
                 }
             }
@@ -162,6 +171,35 @@ public class ChessClient extends Application {
     private void receiveNewFen() throws IOException{
         String newFen = fromServer.readUTF();
         Platform.runLater(() -> boardView.showFen(newFen));
+    }
+
+    private void receiveGameResult() throws IOException{
+        String result = fromServer.readUTF();
+        Platform.runLater(() -> lblStatus.setText(result));
+    }
+
+    private boolean receiveBoardUpdate() throws IOException{
+
+        receiveNewFen();
+
+        if(!gameContinue()){
+            receiveGameResult();
+            myTurn = false;
+            return false;
+        }
+        return true;
+    }
+
+    private boolean gameContinue() throws IOException {
+        // Receive game status
+        String status = fromServer.readUTF();
+
+        if (status.equals("STOP")) {
+            return false;
+        }
+        else {
+            return true;
+        }
     }
 
     /** Receive info from the server */
