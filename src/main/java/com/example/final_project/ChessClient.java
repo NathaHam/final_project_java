@@ -118,6 +118,7 @@ public class ChessClient extends Application {
                 }
                 else if (playerColor.equals("BLACK")) {
                     Platform.runLater(() -> {
+                        boardView.setFlipped(true);
                         lblTitle.setText("Player 2 : BLACK");
                         lblStatus.setText("Waiting for player 1 to move");
                     });
