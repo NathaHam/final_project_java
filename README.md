@@ -1,3 +1,8 @@
+commit #18 added showing legal moves for each piece, flipping the board for the black player, and changed piece icon pngs.
+
+<img width="1512" height="811" alt="image" src="https://github.com/user-attachments/assets/d87d2a12-352d-4fc7-8b4b-a69e4c0be27d" />
+
+
 commit #17 Display the winner or if the match is draw
 
 <img width="1752" height="682" alt="image" src="https://github.com/user-attachments/assets/7bf65f1c-6df5-40b0-b3bf-5015779cdb08" />
