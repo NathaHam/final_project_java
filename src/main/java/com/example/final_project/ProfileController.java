@@ -1,5 +1,6 @@
 package com.example.final_project;
 
+import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -61,12 +62,12 @@ public class ProfileController {
         lblWinPercentage.setText(String.format("Win Percentage: %.1f%%",percentage));
     }
 
-    /// the play chess button and function is only temporarily in profile scene
-    /// will add a new scene later for join/creating chess games when multiplayer connection is added
-    /// this is just a placeholder
     @FXML
     private void playChess() {
-        System.out.println ( currentUser.getUsername() + "wants to play chess.");
+        System.out.println ( currentUser.getUsername() + " wants to play chess.");
+
+        ChessClient client = new ChessClient();
+        client.start(new Stage());
     }
 
     @FXML
