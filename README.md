@@ -1,3 +1,12 @@
+Multiplayer Java Chess
+
+How to run :
+- Start ChessServer
+- Run launcher or HelloApplication once per player
+- Log in
+- Create a game or join one
+
+
 commit #21 added a game menu where you can create and join games
 
 <img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/397bc29c-daca-472f-8b9a-1e0df76b8567" />

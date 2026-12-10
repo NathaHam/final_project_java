@@ -68,7 +68,7 @@ public class ChessClient extends Application {
         borderPane.setTop(lblTitle);
         borderPane.setBottom(lblStatus);
 
-        Scene scene = new Scene(borderPane, 500, 500);
+        Scene scene = new Scene(borderPane, 600, 600);
         primaryStage.setTitle("ChessClient"); // Set the stage title
         primaryStage.setScene(scene); // Place the scene in the stage
         primaryStage.show(); // Display the stage
