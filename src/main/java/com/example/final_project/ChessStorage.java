@@ -52,6 +52,58 @@ public class ChessStorage {
         }
     }
 
+    public static void increaseGamePlayed(String player) throws SQLException{
+
+        String sql = """
+                UPDATE users SET games_played = games_played + 1 WHERE username = ?
+                """;
+
+        try(Connection connection = getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+            preparedStatement.setString(1,player);
+            preparedStatement.executeUpdate();
+        }
+    }
+
+    public static void increaseDraw(String player) throws SQLException{
+
+        String sql = """
+                UPDATE users SET draws = draws + 1 WHERE username = ?
+                """;
+
+        try(Connection connection = getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+            preparedStatement.setString(1,player);
+            preparedStatement.executeUpdate();
+        }
+    }
+
+    public static void increaseLoss(String player) throws SQLException{
+
+        String sql = """
+                UPDATE users SET losses = losses + 1 WHERE username = ?
+                """;
+
+        try(Connection connection = getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+            preparedStatement.setString(1,player);
+            preparedStatement.executeUpdate();
+        }
+    }
+
+    public static void increaseWin(String player) throws SQLException{
+
+        String sql = """
+                UPDATE users SET wins = wins + 1 WHERE username = ?
+                """;
+
+        try(Connection connection = getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+            preparedStatement.setString(1,player);
+            preparedStatement.executeUpdate();
+        }
+    }
+
     public static boolean registerUser(String username) throws SQLException{
 
         String sql = """

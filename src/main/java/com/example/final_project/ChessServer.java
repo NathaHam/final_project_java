@@ -2,6 +2,7 @@ package com.example.final_project;
 
 import java.io.*;
 import java.net.*;
+import java.sql.SQLException;
 import java.util.Date;
 
 import com.github.bhlangonijr.chesslib.Board;
@@ -193,22 +194,27 @@ public class ChessServer extends Application {
 
                 }
             }
-            catch(IOException ex) {
+            catch(IOException | SQLException ex) {
                 ex.printStackTrace();
             }
         }
 
         /** Determine the winner */
-        private String isWon() {
+        private String isWon() throws SQLException {
 
             if (board.isMated()){
                 chessGame.setStatus("Finished");
                 Side loserSide = board.getSideToMove();
                 if (loserSide.equals(Side.BLACK)){
                     chessGame.setResult("WHITE win!");
+                    ChessStorage.increaseWin(whitePlayerUsername);
+                    ChessStorage.increaseLoss(blackPlayerUsername);
+
                 }
                 else{
                     chessGame.setResult("BLACK win!");
+                    ChessStorage.increaseWin(blackPlayerUsername);
+                    ChessStorage.increaseLoss(whitePlayerUsername);
                 }
 
             }
@@ -216,9 +222,13 @@ public class ChessServer extends Application {
             if (board.isDraw()){
                 chessGame.setStatus("Finished");
                 chessGame.setResult("Draw!");
+                ChessStorage.increaseDraw(whitePlayerUsername);
+                ChessStorage.increaseDraw(blackPlayerUsername);
             }
 
             if (chessGame.isFinished()){
+                ChessStorage.increaseGamePlayed(whitePlayerUsername);
+                ChessStorage.increaseGamePlayed(blackPlayerUsername);
                 return chessGame.getResult();
             }
 
