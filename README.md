@@ -1,3 +1,8 @@
+
+commit #20 Update stats in database
+
+<img width="1870" height="974" alt="image" src="https://github.com/user-attachments/assets/827e2be8-363e-4801-8e83-c8d49ea2aa60" />
+
 commit #19 Send player's username to server and display it in logs
 
 <img width="1852" height="1018" alt="image" src="https://github.com/user-attachments/assets/2f8e8f4b-4637-4685-b0ad-4b2e7403e6f0" />
