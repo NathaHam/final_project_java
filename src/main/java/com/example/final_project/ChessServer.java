@@ -27,6 +27,7 @@ public class ChessServer extends Application {
         primaryStage.setTitle("ChessServer"); // Set the stage title
         primaryStage.setScene(scene); // Place the scene in the stage
         primaryStage.show(); // Display the stage
+
         new Thread( () -> {
             try {
                 // Create a server socket
@@ -49,6 +50,9 @@ public class ChessServer extends Application {
                                 whitePlayer.getInetAddress().getHostAddress() + '\n');
                     });
 
+
+                    String firstPlayerUsername = new DataInputStream(whitePlayer.getInputStream()).readUTF();
+
                     // Notify that the player is White Player
                     new DataOutputStream(
                             whitePlayer.getOutputStream()).writeUTF("WHITE");
@@ -63,6 +67,8 @@ public class ChessServer extends Application {
                                 blackPlayer.getInetAddress().getHostAddress() + '\n');
                     });
 
+                    String secondPlayerUsername = new DataInputStream(blackPlayer.getInputStream()).readUTF();
+
                     // Notify that the player is Black player
                     new DataOutputStream(
                             blackPlayer.getOutputStream()).writeUTF("BLACK");
@@ -73,7 +79,7 @@ public class ChessServer extends Application {
                                     ": Start a thread for session " + sessionNo++ + '\n'));
 
                     // Launch a new thread for this session of two players
-                    new Thread(new HandleASession(whitePlayer, blackPlayer)).start();
+                    new Thread(new HandleASession(whitePlayer, blackPlayer, firstPlayerUsername, secondPlayerUsername)).start();
                 }
             }
             catch(IOException e){
@@ -88,6 +94,9 @@ public class ChessServer extends Application {
         private Socket whitePlayer;
         private Socket blackPlayer;
 
+        private String whitePlayerUsername;
+        private String blackPlayerUsername;
+
         private DataInputStream fromWhitePlayer;
         private DataOutputStream toWhitePlayer;
         private DataInputStream fromBlackPlayer;
@@ -100,15 +109,20 @@ public class ChessServer extends Application {
         private String gameResult = "";
 
         /** Construct a thread */
-        public HandleASession(Socket whitePlayer, Socket blackPlayer) {
+        public HandleASession(Socket whitePlayer, Socket blackPlayer, String whitePlayerUsername, String blackPlayerUsername) {
             chessGame = new ChessGame(0, null, null);
             this.whitePlayer = whitePlayer;
             this.blackPlayer = blackPlayer;
+            this.whitePlayerUsername = whitePlayerUsername;
+            this.blackPlayerUsername = blackPlayerUsername;
         }
 
         /** Implement the run() method for the thread */
         public void run() {
             try {
+
+                System.out.println("white username : " + whitePlayerUsername + "black username : " + blackPlayerUsername);
+
                 // Create data input and output streams
                 fromWhitePlayer = new DataInputStream(
                         whitePlayer.getInputStream());

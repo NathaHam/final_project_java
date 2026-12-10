@@ -48,6 +48,8 @@ public class ChessClient extends Application {
     private volatile boolean waiting = true;
     private String moveSelected;
 
+    private String playerUsername;
+
     @Override // Override the start method in the Application class
     public void start(Stage primaryStage) {
 
@@ -76,6 +78,10 @@ public class ChessClient extends Application {
 
     }
 
+    public void setPlayerUsername(String playerUsername){
+        this.playerUsername = playerUsername;
+    }
+
     private void connectToServer() {
         try {
             // Create a socket to connect to the server
@@ -96,6 +102,9 @@ public class ChessClient extends Application {
         // Control the game on a separate thread
         new Thread(() -> {
             try {
+
+                toServer.writeUTF(playerUsername);
+
                 // Get notification from the server
                 playerColor = fromServer.readUTF();
 

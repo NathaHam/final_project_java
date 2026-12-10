@@ -67,6 +67,7 @@ public class ProfileController {
         System.out.println ( currentUser.getUsername() + " wants to play chess.");
 
         ChessClient client = new ChessClient();
+        client.setPlayerUsername(currentUser.getUsername());
         client.start(new Stage());
     }
 
