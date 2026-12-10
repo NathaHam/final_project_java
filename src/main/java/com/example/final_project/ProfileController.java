@@ -64,11 +64,25 @@ public class ProfileController {
 
     @FXML
     private void playChess() {
-        System.out.println ( currentUser.getUsername() + " wants to play chess.");
 
-        ChessClient client = new ChessClient();
-        client.setPlayerUsername(currentUser.getUsername());
-        client.start(new Stage());
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("game-menu-view.fxml"));
+            Scene scene = new Scene(loader.load());
+            GameMenuController controller = loader.getController();
+
+            controller.setUser(currentUser);
+
+            Stage stage = (Stage) lblUsername.getScene().getWindow();
+
+            stage.setTitle("Java Chess - Game Menu");
+            stage.setScene(scene);
+            stage.setWidth(700);
+            stage.setHeight(650);
+            stage.centerOnScreen();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML

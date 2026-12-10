@@ -2,6 +2,7 @@ package com.example.final_project;
 
 import java.sql.*;
 import com.github.bhlangonijr.chesslib.Board;
+import java.util.*;
 
 public class ChessStorage {
 
@@ -187,4 +188,109 @@ public class ChessStorage {
         }
         return fen;
     }
+
+    public static List<String> getAvailableGames() throws SQLException {
+
+        List<String> games = new ArrayList<>();
+
+        String sql = """
+        SELECT game.id, users.username
+        FROM game
+        JOIN users ON game.white_player_id = users.id
+        WHERE game.status = 'WAITING'
+        AND game.black_player_id IS NULL
+        ORDER BY game.date_created
+        """;
+
+        try (Connection connection = getConnection(); PreparedStatement statement = connection.prepareStatement(sql); ResultSet rs = statement.executeQuery()) {
+            while (rs.next()) {
+                int gameId = rs.getInt("id");
+                String username = rs.getString("username");
+                games.add("Game ID: " + gameId + " | Host: " + username);
+            }
+        }
+        return games;
+    }
+
+    public static int createWaitingGame(String username)
+            throws SQLException {
+
+        String sql = """
+        INSERT INTO game
+        (white_player_id, black_player_id, fen, status)
+        VALUES (?, NULL, ?, 'WAITING')
+        """;
+
+        try (Connection connection = getConnection()) {
+
+            // Find the player's database ID
+            int playerId;
+
+            String userSql =
+                    "SELECT id FROM users WHERE username = ?";
+
+            try (PreparedStatement userStatement =
+                         connection.prepareStatement(userSql)) {
+
+                userStatement.setString(1, username);
+
+                try (ResultSet rs = userStatement.executeQuery()) {
+
+                    if (!rs.next()) {
+                        throw new SQLException(
+                                "User not found: " + username
+                        );
+                    }
+
+                    playerId = rs.getInt("id");
+                }
+            }
+
+            // Create the waiting game
+            try (PreparedStatement statement =
+                         connection.prepareStatement(sql)) {
+
+                statement.setInt(1, playerId);
+                statement.setString(2, new Board().getFen());
+
+                statement.executeUpdate();
+            }
+
+            // Retrieve the newly created game ID
+            try (Statement statement =
+                         connection.createStatement();
+                 ResultSet rs = statement.executeQuery(
+                         "SELECT last_insert_rowid()")) {
+
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        }
+        throw new SQLException("Could not retrieve game ID.");
+    }
+
+    public static boolean joinWaitingGame(int gameId, String username) throws SQLException {
+
+        String sql = """
+        UPDATE game
+        SET black_player_id =
+            (SELECT id FROM users WHERE username = ?),
+            status = 'IN_PROGRESS'
+        WHERE id = ?
+        AND status = 'WAITING'
+        AND black_player_id IS NULL
+        AND white_player_id !=
+            (SELECT id FROM users WHERE username = ?)
+        """;
+
+        try (Connection connection = getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, username);
+            statement.setInt(2, gameId);
+            statement.setString(3, username);
+
+            return statement.executeUpdate() > 0;
+        }
+    }
+
 }

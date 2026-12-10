@@ -1,3 +1,6 @@
+commit #21 added a game menu where you can create and join games
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/397bc29c-daca-472f-8b9a-1e0df76b8567" />
 
 commit #20 Update stats in database
 
