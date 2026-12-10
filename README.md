@@ -1,3 +1,7 @@
+commit #19 Send player's username to server and display it in logs
+
+<img width="1852" height="1018" alt="image" src="https://github.com/user-attachments/assets/2f8e8f4b-4637-4685-b0ad-4b2e7403e6f0" />
+
 commit #18 added showing legal moves for each piece, flipping the board for the black player, and changed piece icon pngs.
 
 <img width="1512" height="811" alt="image" src="https://github.com/user-attachments/assets/d87d2a12-352d-4fc7-8b4b-a69e4c0be27d" />
